@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Khata, hotel ERP</title>
+    <meta name="description" content="A hotel ERP prototype for a BSc thesis on ERP adoption in hotels in Bangladesh. Works offline, in Bengali and English." />
+    <meta name="theme-color" content="#96202b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Before the first paint, so the page never flashes in the wrong theme.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('khata:theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Khata needs JavaScript to run.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
