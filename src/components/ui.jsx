@@ -85,11 +85,15 @@ export function Dialog({ title, onClose, children, wide = false, side = false })
   );
 }
 
-/** Table that scrolls inside itself on small screens. Columns: { label, end, render }. */
+/**
+ * Columns: { label, end, render }. On a phone each row becomes a small block with its labels, so no
+ * column ends up off the screen; `stack` puts one column per line, for long text. The roles are
+ * written out because browsers may drop them when the display changes.
+ */
 export function Table({ columns, rows, rowKey = (row) => row.id, caption, stack = false }) {
   return (
-    <div className="k-scroll" tabIndex={0} role="region" aria-label={caption}>
-      <table className={stack ? 'k-table k-table--stack' : 'k-table'}>
+    <div className="k-scroll" tabIndex={0} role="group" aria-label={caption}>
+      <table role="table" className={stack ? 'k-table k-table--stack' : 'k-table'}>
         <caption className="visually-hidden">{caption}</caption>
         <thead>
           <tr>
@@ -102,9 +106,9 @@ export function Table({ columns, rows, rowKey = (row) => row.id, caption, stack 
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr key={rowKey(row, index)}>
+            <tr key={rowKey(row, index)} role="row">
               {columns.map((column) => (
-                <td key={column.label} data-label={stack ? column.label : undefined} className={column.end ? 'is-end' : undefined}>
+                <td key={column.label} role="cell" data-label={column.label} className={column.end ? 'is-end' : undefined}>
                   {column.render(row)}
                 </td>
               ))}

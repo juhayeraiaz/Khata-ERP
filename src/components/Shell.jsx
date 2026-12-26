@@ -16,7 +16,7 @@ import { clearRecent, resolveConflict, setConnected, setPractice, setPreference 
 const isTyping = (target) => target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
 
 export default function Shell({ screen, children }) {
-  const { t, role: roleId, practice, online, pending, conflicts, go } = useErp();
+  const { t, n, role: roleId, practice, online, pending, conflicts, go } = useErp();
   const [panel, setPanel] = useState(null); // 'search' | 'help' | 'outside' | 'sync'
   const role = roleById(roleId);
   const nav = useRef(null);
@@ -71,11 +71,12 @@ export default function Shell({ screen, children }) {
       </a>
       <div className="k-shell">
         <aside className="k-spine">
-          <Link to="/" className="k-brand" aria-label={t('Khata start page')}>
+          <Link to="/" className="k-brand" title={t('Khata start page')}>
             <span lang="bn" aria-hidden="true">
               খাতা
             </span>
             Khata
+            <small className="visually-hidden">{t('Khata start page')}</small>
           </Link>
           <label className="k-role">
             <span>{t('Working as')}</span>
@@ -101,7 +102,7 @@ export default function Shell({ screen, children }) {
         </aside>
 
         <div className="k-work">
-          <div className="k-top">
+          <header className="k-top">
             <button type="button" className="k-top__search" onClick={() => setPanel('search')}>
               <LuSearch aria-hidden="true" />
               <span>{t('Search guests, rooms and bills')}</span>
@@ -109,11 +110,16 @@ export default function Shell({ screen, children }) {
             </button>
             <button type="button" className={`k-btn k-net${online ? '' : ' is-off'}`} onClick={toggleConnection} title={t(online ? 'Try the demo without internet' : 'Connect again')}>
               {online ? <LuCloud aria-hidden="true" /> : <LuCloudOff aria-hidden="true" />}
-              {online ? t('Online') : t('Offline, {n} waiting', { n: pending })}
+              <span className="k-net__text">{online ? t('Online') : t('Offline, {n} waiting', { n: pending })}</span>
+              {!online && pending > 0 && (
+                <span className="k-net__count" aria-hidden="true">
+                  {n(pending)}
+                </span>
+              )}
             </button>
             <LanguageSwitch />
             <ThemeToggle />
-          </div>
+          </header>
 
           {practice && (
             <div className="k-banner k-banner--practice" role="status">

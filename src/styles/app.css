@@ -216,6 +216,16 @@
   font: inherit;
 }
 
+.k-theme {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
 .k-net.is-off {
   border-color: var(--warn);
   background: var(--warn-soft);
@@ -1480,7 +1490,12 @@ button.k-list__main:hover strong {
 /* --- Small screens ------------------------------------------------------- */
 @media (max-width: 860px) {
   .k-shell {
-    display: block;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .k-work {
+    flex: 1;
   }
 
   .k-spine {
@@ -1488,12 +1503,15 @@ button.k-list__main:hover strong {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 0.5rem 1rem;
+    align-self: stretch;
+    gap: 0.25rem 1rem;
     height: auto;
-    padding: 0.6rem 1rem 0;
+    padding: 0.4rem 1rem 0;
   }
 
   .k-brand {
+    align-items: center;
+    min-height: 44px;
     padding: 0;
   }
 
@@ -1501,8 +1519,18 @@ button.k-list__main:hover strong {
     margin: 0;
   }
 
-  .k-role span,
-  .k-spine hr {
+  /* Hidden from view only: it is still the name of the list. */
+  .k-role span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .k-role select {
+    font-size: 1rem;
+  }
+
+  .k-spine hr,
+  .k-top__search kbd {
     display: none;
   }
 
@@ -1521,17 +1549,16 @@ button.k-list__main:hover strong {
   }
 
   .k-top {
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    padding-block: 0.4rem;
   }
 
-  .k-top__search {
-    flex: 1 0 100%;
-    max-width: none;
+  .k-theme {
+    width: 44px;
+    height: 44px;
   }
 
-  .k-net {
-    margin-right: auto;
+  .k-details summary {
+    padding: 0.7rem 0;
   }
 
   .k-tools {
@@ -1558,7 +1585,9 @@ button.k-list__main:hover strong {
   .k-choice button,
   .k-top__search,
   .k-nights td button,
-  .erp :is(.k-field input, .k-field select, .k-field textarea, .k-select, .k-role select) {
+  .erp :is(.k-field input, .k-field select, .k-field textarea, .k-select, .k-search, .k-role select),
+  .k-ticks label,
+  button.k-list__main {
     min-height: 44px;
   }
 
@@ -1571,12 +1600,52 @@ button.k-list__main:hover strong {
     margin-bottom: 1rem;
   }
 
+  /* The label, then the departments, then the small print. */
   .k-start {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .k-cover {
+    display: contents;
+  }
+
+  .k-label {
+    max-width: none;
+    padding: 0.75rem 1rem 1rem;
+    border: 1rem solid var(--cloth);
+  }
+
+  .k-page {
+    order: 1;
+    justify-content: flex-start;
+    padding: 1rem;
+  }
+
+  .k-page__top {
+    margin-bottom: 0.25rem;
+  }
+
+  .k-page__foot .k-link {
+    min-height: 44px;
+  }
+
+  .k-cover__foot {
+    order: 2;
+    flex: 1;
+    align-content: start;
+    max-width: none;
+    padding: 1.25rem 1rem;
+    background: var(--cloth);
+    color: #fff;
   }
 
   .k-label__mark {
-    font-size: 3.5rem;
+    font-size: 2.5rem;
+  }
+
+  .k-label h1 {
+    margin-bottom: 0.25rem;
   }
 
   .k-stats > div {
@@ -1627,8 +1696,93 @@ button.k-list__main:hover strong {
 }
 
 @media (min-width: 861px) {
-  .k-tools svg {
+  .k-tools svg,
+  .k-net__count {
     display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Search and the connection keep their icons; the words would push the row onto a second line. */
+  .k-top__search {
+    flex: none;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .k-top__search span,
+  .k-net.is-off .k-net__text {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .k-net {
+    margin-right: auto;
+    min-width: 44px;
+  }
+
+  .k-top .k-choice {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+
+  .k-top .k-choice button {
+    min-width: 44px;
+    padding: 0 0.5rem;
+  }
+
+  .k-table:not(.k-table--stack) thead {
+    display: none;
+  }
+
+  .k-table:not(.k-table--stack) :is(tbody, td) {
+    display: block;
+  }
+
+  .k-table:not(.k-table--stack) tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .k-table:not(.k-table--stack) td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .k-table:not(.k-table--stack) td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  /* A full-size target without a taller row. */
+  .k-table .k-link {
+    min-width: 44px;
+    margin-block: -0.7rem;
+    padding-block: 0.7rem;
+  }
+
+  /* The room type stays in view while the nights scroll. */
+  .k-nights th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--paper);
+  }
+}
+
+@media (max-width: 374px) {
+  .k-net:not(.is-off) .k-net__text {
+    position: absolute;
+    clip-path: inset(50%);
   }
 }
 
@@ -1636,16 +1790,6 @@ button.k-list__main:hover strong {
   .k-rack ul {
     grid-template-columns: 1fr 1fr;
   }
-}
-
-.k-theme {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
 }
 
 /* --- Toasts -------------------------------------------------------------- */
